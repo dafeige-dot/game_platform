@@ -4,6 +4,7 @@ use tauri::State;
 
 use crate::engine::Engine;
 use crate::model::Snapshot;
+use cas_core_rs::store::CasStore;
 
 #[tauri::command]
 pub fn bootstrap(engine: State<'_, Arc<Engine>>) -> Snapshot {
@@ -21,7 +22,61 @@ pub fn download_action(
 
 #[tauri::command]
 pub fn launch_app(engine: State<'_, Arc<Engine>>, app_id: String) {
-    engine.launch(&app_id);
+    // Real engine first: if this app has an actual CAS install, spawn its
+    // entrypoint. Demo entries fall through to the mock engine.
+    let engine = Arc::clone(&engine);
+    let app_id2 = app_id.clone();
+    std::thread::spawn(move || {
+        let store_root = std::env::var("LOCALAPPDATA")
+            .map(|d| PathBuf::from(d).join("Stellar").join("cas-store"))
+            .unwrap_or_else(|_| PathBuf::from("Stellar\\cas-store"));
+
+        let rec = CasStore::open(&store_root)
+            .ok()
+            .and_then(|s| s.install(&app_id2).ok().flatten());
+
+        if let Some(rec) = rec {
+            let meta_path = PathBuf::from(&rec.root).join(".cas").join("install.json");
+            let meta: serde_json::Value = std::fs::read_to_string(&meta_path)
+                .ok()
+                .and_then(|t| serde_json::from_str(&t).ok())
+                .unwrap_or(serde_json::Value::Null);
+            let entrypoint = meta["entrypoint"]
+                .as_str()
+                .map(|s| s.to_string())
+                .unwrap_or_default();
+            if !entrypoint.is_empty() {
+                let exe = PathBuf::from(&rec.root).join(
+                    entrypoint
+                        .split('/')
+                        .collect::<std::path::PathBuf>(),
+                );
+                match std::process::Command::new(&exe)
+                    .current_dir(PathBuf::from(&rec.root))
+                    .spawn()
+                {
+                    Ok(_) => {
+                        engine.push_toast(
+                            crate::model::ToastKind::Success,
+                            format!("已启动 · {}", meta["version"].as_str().unwrap_or("")),
+                            Some(format!("entry {} · 进程已挂平台元数据", entrypoint)),
+                        );
+                        return;
+                    }
+                    Err(e) => {
+                        engine.push_toast(
+                            crate::model::ToastKind::Error,
+                            "启动失败",
+                            Some(format!("{}: {e}", exe.display())),
+                        );
+                        return;
+                    }
+                }
+            }
+        }
+        // No real install installed: mock engine behavior (demo apps etc).
+        engine.launch(&app_id2);
+    });
 }
 
 /// Which protocol core is linked in, plus its chunking constants. The UI

@@ -595,21 +595,28 @@ impl Engine {
             inner.games.iter().find(|g| g.app_id == app_id).and_then(|g| {
                 let playable = g.installed_version.is_none()
                     || g.latest_version != g.installed_version.clone().unwrap()
-                    || inner.tasks.iter().any(|t| t.app_id == app_id);
+                    || inner
+                        .tasks
+                        .iter()
+                        .any(|t| t.app_id == app_id && t.phase != Phase::Paused);
                 playable.then(|| (g.title.clone(), g.installed_version.clone()))
             })
         };
         let Some((title, installed)) = info else { return };
 
         if installed.is_none() {
-            self.toast(ToastKind::Error, "尚未安装".into(), Some("先完成安装或预下载".into()));
+            self.toast(
+                ToastKind::Error,
+                "尚未安装".into(),
+                Some("先完成安装或预下载".into()),
+            );
             return;
         }
 
         self.toast(
             ToastKind::Success,
-            format!("{title} 正在启动"),
-            Some("进程已挂起平台元数据：好友、时长、截图".into()),
+            format!("{title} · 演示会话"),
+            Some("真实构建不在此目录条目后面 — 设置 → 自检安装可跑真引擎".into()),
         );
 
         // Real core lands here: spawn Command::new(installed_entrypoint).

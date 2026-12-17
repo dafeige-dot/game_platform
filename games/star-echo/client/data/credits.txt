@@ -1,0 +1,10 @@
+星海回响 · STAR ECHO PING
+═══════════════════════════════
+这是一颗「平台集成测试卫星」：
+
+  * 目的：验证 打包 → 签名 → 内容寻址 → 安装 → 启动 的完整管线
+  * 技术：Win32 / GDI，无第三方依赖，<200 KB
+  * 作者：平台团队（见 docs/platform-blueprint.md 第 3.1 节）
+
+签名密钥 id：aa0b1276…
+ Gültig 至下一个 mars opposition

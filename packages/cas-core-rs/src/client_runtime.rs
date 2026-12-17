@@ -402,6 +402,21 @@ pub fn install<F: Fetcher + ?Sized>(
         installed_at: iso8601_now(),
     })?;
 
+    // Sidecar metadata (entrypoint + build id) so `launch` can find the exe
+    // without touching the store — mirrors the Node reference layout.
+    let meta_dir = task.dest.join(".cas");
+    fs::create_dir_all(&meta_dir)?;
+    let meta = serde_json::json!({
+        "appId": manifest.app_id,
+        "buildId": manifest.build_id,
+        "version": manifest.version,
+        "platform": manifest.platform,
+        "entrypoint": manifest.entrypoint,
+        "manifestSha256": sha256_hex(&bytes),
+        "installedAt": iso8601_now(),
+    });
+    fs::write(meta_dir.join("install.json"), serde_json::to_vec_pretty(&meta)?)?;
+
     emit(
         on_event,
         Phase::Ready,

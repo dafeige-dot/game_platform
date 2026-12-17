@@ -1,21 +1,25 @@
 {
   "schema": 1,
   "note": "目录种子（运营后台的替代品）。demo=true 的条目没有真实构建，客户端用假状态机演示商店流程；demo=false 的条目必须有 repo 里的真实构建。",
-  "generatedAt": "2026-10-26T00:00:00Z",
+  "generatedAt": "2026-10-26T11:49:10.993Z",
   "games": [
     {
       "appId": "1001",
       "title": "星海回响",
       "latinTitle": "STAR ECHO (test build)",
       "subtitle": "在坠落的星环上重建一座城。此条目对接着仓库里的真实签名构建，走完整 CAS 安装管线。",
-      "genres": ["战术RPG", "剧情向", "手柄"],
+      "genres": [
+        "战术RPG",
+        "剧情向",
+        "手柄"
+      ],
       "glyph": "星",
       "cover": "c1",
       "score": 9.2,
       "players": 128400,
       "latestVersion": "1.0.0",
-      "buildId": "v1.0.0-b1",
-      "fullSizeBytes": 8738829,
+      "buildId": "v1.0.0-b2",
+      "fullSizeBytes": 185674,
       "deltaBytes": 0,
       "demo": false
     },
@@ -24,7 +28,11 @@
       "title": "夜行电台",
       "latinTitle": "NIGHT RADIO",
       "subtitle": "凌晨三点的城市，只剩你和一个不肯挂断的来电。多结局悬疑文字冒险。（尚无真实构建，状态机演示）",
-      "genres": ["悬疑", "多结局", "配音"],
+      "genres": [
+        "悬疑",
+        "多结局",
+        "配音"
+      ],
       "glyph": "夜",
       "cover": "c2",
       "score": 8.8,
@@ -39,10 +47,14 @@
       "title": "苍蓝誓约",
       "latinTitle": "AZURE VOW",
       "subtitle": "十二位舰灵，一段没有归途的航行。即时海战 + 养成，抢先体验开放。（演示）",
-      "genres": ["海战", "养成", "Demo"],
+      "genres": [
+        "海战",
+        "养成",
+        "Demo"
+      ],
       "glyph": "蒼",
       "cover": "c3",
-      "score": 9.0,
+      "score": 9,
       "players": 71200,
       "latestVersion": "0.9.0-beta",
       "fullSizeBytes": 19762000000,
@@ -54,7 +66,10 @@
       "title": "月蚀列车",
       "latinTitle": "MOON TRAIN",
       "subtitle": "在永夜中穿行，下个站点的唯一小事：开出，或者祈祷。（演示）",
-      "genres": ["肉鸽", "卡牌"],
+      "genres": [
+        "肉鸽",
+        "卡牌"
+      ],
       "glyph": "蝕",
       "cover": "c4",
       "score": 8.5,
@@ -69,7 +84,10 @@
       "title": "像素炼金术",
       "latinTitle": "PIXEL ALCHEMY",
       "subtitle": "一间小铺子，一只会记账的猫，和一个总是迟到的春天。（演示）",
-      "genres": ["模拟经营", "像素"],
+      "genres": [
+        "模拟经营",
+        "像素"
+      ],
       "glyph": "煉",
       "cover": "c5",
       "score": 8.1,
@@ -84,7 +102,10 @@
       "title": "空境航路",
       "latinTitle": "SKYBOUND",
       "subtitle": "没有土地的世界，所有人的家都在云上。（演示）",
-      "genres": ["冒险", "解谜"],
+      "genres": [
+        "冒险",
+        "解谜"
+      ],
       "glyph": "空",
       "cover": "c1",
       "score": 8.9,
@@ -99,7 +120,10 @@
       "title": "猫与星图",
       "latinTitle": "CAT & CHART",
       "subtitle": "给一只退休的航海猫一份新工作：重新绘制所有星座。（演示）",
-      "genres": ["治愈", "收集"],
+      "genres": [
+        "治愈",
+        "收集"
+      ],
       "glyph": "猫",
       "cover": "c2",
       "score": 8.7,
@@ -114,7 +138,10 @@
       "title": "深海快递",
       "latinTitle": "DEEP EXPRESS",
       "subtitle": "把货物送到一万人都不敢停靠的地方。（演示）",
-      "genres": ["模拟", "策略"],
+      "genres": [
+        "模拟",
+        "策略"
+      ],
       "glyph": "深",
       "cover": "c4",
       "score": 8.4,
